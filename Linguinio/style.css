@@ -1,0 +1,22 @@
+body {
+    background-image: url(./pexels-elena-lyubimova-2156189997-40706947.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+}
+.titulo {
+position: absolute;
+top: 170px;
+right: 340px;
+font-size: 40px;
+color: aliceblue;
+}
+.titulo2 {
+position: absolute;
+top: 400px;
+right: 570px;
+font-size: 20px;
+color: aliceblue;
+line-height: 2;
+
+}
