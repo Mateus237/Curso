@@ -1,0 +1,464 @@
+/* ---------- BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ---------- MENU ---------- */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.menu nav {
+    display: flex;
+    gap: 35px;
+}
+
+.menu nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 300;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.menu nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ffb703;
+    transition: width 0.3s;
+}
+
+.menu nav a:hover::after {
+    width: 100%;
+}
+
+/* ---------- TOPO (HERO) ---------- */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-image:
+        linear-gradient(rgba(0, 40, 60, 0.45), rgba(0, 20, 40, 0.75)),
+        url(./pexels-francisco-davids-150089269-10519036.jpg);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.texto {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1::before {
+    content: ">";
+    color: #ffb703;
+    margin-right: 20px;
+}
+
+.hero h1::after {
+    content: "<";
+    color: #ffb703;
+    margin-left: 20px;
+}
+
+.hero p {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.8;
+    margin: 0 auto;
+}
+
+/* ---------- BOTÃO ---------- */
+.botao {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 45px;
+    background: #ffb703;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    border-radius: 50px;
+    box-shadow: 0 0 25px rgba(255, 183, 3, 0.4);
+    transition: 0.3s;
+}
+
+.botao:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(255, 183, 3, 0.7);
+}
+
+/* ---------- SETA DE ROLAR ---------- */
+.seta-rolar {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-right: 3px solid #ffb703;
+    border-bottom: 3px solid #ffb703;
+    transform: translateX(-50%) rotate(45deg);
+    animation: pular 1.6s ease-in-out infinite;
+}
+
+@keyframes pular {
+    0%, 100% { opacity: 0.4; bottom: 35px; }
+    50%      { opacity: 1;   bottom: 22px; }
+}
+
+/* ---------- SEÇÃO SOBRE ---------- */
+.secao {
+    min-height: 100vh;
+    padding: 120px 60px;
+    background: #f4f9fb;
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-image:
+        linear-gradient(rgba(0, 40, 60, 0.45), rgba(0, 20, 40, 0.75)),
+        url(./pexels-francisco-davids-150089269-10519038.jpg);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: #d98a00;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.secao h2 {
+    font-size: 44px;
+    font-weight: 800;
+    color: #06324a;
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #35566a;
+    max-width: 800px;
+}
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 60px 0;
+}
+
+.numero {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 16px;
+    border-top: 4px solid #ffb703;
+    box-shadow: 0 8px 25px rgba(6, 50, 74, 0.08);
+}
+
+.numero strong {
+    display: block;
+    font-size: 48px;
+    font-weight: 800;
+    color: #0a5c73;
+    margin-bottom: 8px;
+}
+
+.numero span {
+    color: #35566a;
+    line-height: 1.5;
+}
+
+.subtitulo {
+    font-size: 28px;
+    color: #06324a;
+    margin-bottom: 25px;
+}
+
+.ameacas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.ameaca {
+    background: #06324a;
+    color: white;
+    padding: 30px 25px;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.ameaca h4 {
+    color: #ffb703;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.ameaca p {
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.ameaca:hover {
+    transform: translateY(-8px);
+}
+
+/* ---------- PÁGINA COMO AJUDAR ---------- */
+.pagina-ajudar {
+    background: linear-gradient(180deg, #06324a, #0a5c73);
+    min-height: 100vh;
+    color: white;
+}
+
+.topo-ajudar {
+    padding: 160px 20px 60px;
+    text-align: center;
+}
+
+.topo-ajudar h1 {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.topo-ajudar p {
+    font-size: 20px;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cards {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 35px 30px;
+    transition: 0.3s;
+}
+
+.card h3 {
+    color: #ffb703;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ffb703;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- BLOCOS DA PÁGINA COMO AJUDAR ---------- */
+.bloco {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.bloco h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.legenda {
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 35px;
+}
+
+.tempos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.tempo {
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 4px solid #ffb703;
+    border-radius: 16px;
+    padding: 30px 25px;
+}
+
+.tempo strong {
+    display: block;
+    font-size: 44px;
+    font-weight: 800;
+    color: #ffb703;
+    margin-bottom: 8px;
+}
+
+.tempo span {
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.lista {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.lista label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid transparent;
+    padding: 18px 22px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lista label:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.lista input {
+    width: 22px;
+    height: 22px;
+    accent-color: #ffb703;
+}
+
+.lista label:has(input:checked) {
+    border-color: #ffb703;
+    opacity: 0.7;
+}
+
+.links-ext {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.links-ext a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.links-ext a:hover {
+    border-color: #ffb703;
+    transform: translateY(-6px);
+}
+
+.links-ext h4 {
+    color: #ffb703;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.links-ext p {
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* ---------- RODAPÉ ---------- */
+.rodape {
+    background: #031d2b;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 768px) {
+    .menu { padding: 15px 20px; }
+    .menu nav { gap: 18px; }
+    .menu nav a { font-size: 14px; }
+
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 18px; }
+
+    .secao { padding: 100px 20px; }
+    .secao h2 { font-size: 32px; }
+
+    .topo-ajudar h1 { font-size: 40px; }
+}
